@@ -12,6 +12,7 @@ dependencies = [
     "asyncpg>=0.30.0",
     "alembic>=1.13.0",
     "arq>=0.26.0",
+    "redis>=5.0.0",
 ]
 
 [dependency-groups]
@@ -21,6 +22,7 @@ dev = [
     "pytest-asyncio>=0.24.0",
     "httpx>=0.27.0",
     "mypy>=1.11.0",
+    "testcontainers[postgres,redis]>=4.8.0",
 ]
 
 [build-system]
@@ -37,8 +39,17 @@ target-version = "py312"
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
 
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Header", "fastapi.Query"]
+
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
+# One event loop for the whole session: db.py caches its engine at module
+# scope (see db.py), and asyncpg connections are bound to the loop they
+# were created on — per-test loops (pytest-asyncio's default) would reuse
+# pooled connections across closed loops and fail with obscure ping errors.
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
 testpaths = ["tests"]
 
 [tool.mypy]
