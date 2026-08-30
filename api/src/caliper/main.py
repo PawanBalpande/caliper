@@ -4,6 +4,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from caliper.api.ingest import router as ingest_router
+from caliper.api.otlp import router as otlp_router
 from caliper.config import get_settings
 from caliper.redis_client import create_redis_client
 
@@ -24,6 +25,7 @@ def create_app() -> FastAPI:
         return {"status": "ok", "environment": settings.environment}
 
     app.include_router(ingest_router, tags=["ingest"])
+    app.include_router(otlp_router, tags=["otlp"])
 
     return app
 
