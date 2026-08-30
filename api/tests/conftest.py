@@ -70,6 +70,14 @@ async def project_and_key(db_session) -> tuple[uuid.UUID, str]:
 
 
 @pytest.fixture
+def dashboard_token(project_and_key: tuple[uuid.UUID, str]) -> str:
+    from caliper.auth import create_dashboard_token
+
+    project_id, _ = project_and_key
+    return create_dashboard_token(project_id)
+
+
+@pytest.fixture
 async def client() -> AsyncIterator[AsyncClient]:
     from caliper.main import create_app, lifespan
 
