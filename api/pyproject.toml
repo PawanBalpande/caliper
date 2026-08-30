@@ -15,6 +15,7 @@ dependencies = [
     "redis>=5.0.0",
     "opentelemetry-proto>=1.44.0",
     "openinference-semantic-conventions>=0.1.33",
+    "pyjwt>=2.9.0",
 ]
 
 [dependency-groups]

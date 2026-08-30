@@ -11,6 +11,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from caliper.db import async_session_maker
 from caliper.repositories.spans import insert_batch
+from caliper.repositories.traces import rollup_trace
 from caliper.schemas.span import SpanIn
 from caliper.streams import SPANS_CONSUMER_GROUP, SPANS_STREAM
 
@@ -34,6 +35,8 @@ async def _process_entry(session_maker: Callable[[], AsyncSession], fields: dict
     spans = [SpanIn.model_validate(item) for item in json.loads(fields["payload"])]
     async with session_maker() as session:
         await insert_batch(session, project_id, spans)
+        for trace_id in {span.trace_id for span in spans}:
+            await rollup_trace(session, project_id, trace_id)
 
 
 async def consume_spans_loop(
