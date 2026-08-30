@@ -1,0 +1,22 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Env / local overrides
+.env
+docker-compose.override.yml
+
+# Node (web/, once it exists)
+node_modules/
+.next/
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
