@@ -7,6 +7,11 @@ from pydantic import BaseModel, Field
 
 SpanKind = Literal["llm", "retriever", "tool", "chain", "embedding"]
 
+# jsonb accepts any JSON value, not just objects — OTLP-translated spans
+# commonly carry a JSON array (e.g. a list of chat messages) or a plain
+# string (a raw completion) as input/output, not always an object.
+JSONValue = dict[str, Any] | list[Any] | str | int | float | bool | None
+
 
 class SpanIn(BaseModel):
     id: UUID
@@ -14,8 +19,8 @@ class SpanIn(BaseModel):
     parent_span_id: UUID | None = None
     kind: SpanKind
     name: str
-    input: dict[str, Any] | None = None
-    output: dict[str, Any] | None = None
+    input: JSONValue = None
+    output: JSONValue = None
     attributes: dict[str, Any] = Field(default_factory=dict)
     status: Literal["ok", "error"] = "ok"
     latency_ms: int | None = None

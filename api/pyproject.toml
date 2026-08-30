@@ -13,6 +13,8 @@ dependencies = [
     "alembic>=1.13.0",
     "arq>=0.26.0",
     "redis>=5.0.0",
+    "opentelemetry-proto>=1.44.0",
+    "openinference-semantic-conventions>=0.1.33",
 ]
 
 [dependency-groups]
